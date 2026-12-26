@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "command-web": {
+      "command": "node",
+      "type": "stdio",
+      "args": [
+        "${PLUGIN_ROOT}/dist/server.cjs",
+        "--todos_file=${PLUGIN_DATA}/command_web_todos.json"
+      ]
+    }
+  }
+}

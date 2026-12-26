@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.tmp.*
+*.bak
+bandit-results.sarif
+checksums/

@@ -1,0 +1,19 @@
+{
+  "name": "trishula-command-web",
+  "version": "2.0.0",
+  "description": "Topological force-directed MCP App mission control for live AI agent conversations, OS daemon bindings, SDLC stage rollups, and SHA-256 task receipts.",
+  "author": "Cliff Finneyfrock",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/server.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/test_mcp_contract.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "esbuild": "^0.28.2",
+    "zod": "^4.6.7"
+  }
+}

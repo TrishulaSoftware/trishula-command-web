@@ -1,0 +1,13 @@
+{
+  "name": "command-web",
+  "displayName": "Command Web",
+  "version": "1.0.0",
+  "author": "Cliff Finneyfrock",
+  "description": "Obsidian-style force-directed spider-web graph for live Antigravity conversations, interactive per-node To-Do checklists, dossier openers, and 1-click branch sprouting.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Command Web in the side pane",
+    "Sync live ConversationService states into Command Web",
+    "Add a new task milestone to a node in Command Web"
+  ]
+}

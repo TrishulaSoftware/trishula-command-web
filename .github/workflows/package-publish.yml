@@ -1,0 +1,47 @@
+name: Package Publish (GitHub Release Bundle & Provenance)
+
+on:
+  push:
+    tags: [ 'v*.*.*' ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  release-bundle:
+    name: Bundle MCP App & Generate SHA-256 Checksums
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Build & Test Standalone MCP App Bundle
+        run: |
+          npm ci
+          npm run build
+          npm test
+          mkdir -p checksums
+          sha256sum dist/server.cjs dist/app.html > checksums/SHA256SUMS
+          cat checksums/SHA256SUMS
+
+      - name: Upload Release Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: command-web-mcp-bundle
+          path: |
+            dist/*
+            checksums/SHA256SUMS
+          retention-days: 30
